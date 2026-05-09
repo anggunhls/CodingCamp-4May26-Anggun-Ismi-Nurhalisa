@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Life Dashboard</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet">
+</head>
+
+<body>
+  <main class="dashboard">
+    <div class="planet one"></div>
+    <div class="planet two"></div>
+    <div class="planet three"></div>
+
+    <nav class="navbar">
+      <div class="logo">
+        <i class="ri-planet-line"></i>
+        DASHBOARD
+      </div>
+
+      <div class="nav-menu">
+        <a href="#" class="active">Home</a>
+        <a href="#tasks">Activity</a>
+        <a href="#links">Links</a>
+        <a href="#timer">Timer</a>
+        <a href="#">About</a>
+      </div>
+
+      <div class="profile">
+        <i class="ri-user-smile-line"></i>
+        <span id="profileName">Dreamer</span>
+      </div>
+    </nav>
+
+    <section class="hero">
+      <div class="illustration">
+        <div class="rocket">
+          <i class="ri-rocket-2-fill"></i>
+        </div>
+
+        <div class="star"></div>
+
+        <div class="astronaut">
+          <div class="helmet">
+            <div class="face">
+              <div class="smile"></div>
+            </div>
+          </div>
+          <div class="arm left"></div>
+          <div class="arm right"></div>
+          <div class="body-suit"></div>
+          <div class="leg left"></div>
+          <div class="leg right"></div>
+        </div>
+
+        <div class="astro-game-stage" id="astroGameStage">
+          <canvas id="astroGameCanvas"></canvas>
+
+          <div class="astro-game-score">
+            <div class="score-chip">Score: <span id="gameScore">0</span></div>
+            <div class="score-chip">Best: <span id="gameBest">0</span></div>
+          </div>
+
+          <div class="astro-game-message" id="gameMessage">
+            <div class="astro-game-message-box">
+              <i class="ri-rocket-2-line"></i>
+              <h3 id="gameMessageTitle">Mission Ready</h3>
+              <p id="gameMessageText">Click or press Space to fly. Avoid meteors and collect stars.</p>
+
+              <div class="astro-game-actions">
+                <button class="game-btn" onclick="startAstronautGame()">
+                  <i class="ri-play-fill"></i>
+                  Start
+                </button>
+                <button class="game-btn alt" onclick="closeAstronautGame()">
+                  Close
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="astro-game-panel">
+          <div class="astro-game-info">
+            <div class="astro-game-icon">
+              <i class="ri-gamepad-line"></i>
+            </div>
+            <div>
+              <h3>Astronaut Mission Game</h3>
+              <p>Fly, avoid meteors, collect stars.</p>
+            </div>
+          </div>
+
+          <button class="game-btn" onclick="openAstronautGame()">
+            <i class="ri-play-circle-line"></i>
+            Try Game
+          </button>
+        </div>
+
+      </div>
+
+      <div class="content">
+        <h1 class="title">WELCOME TO<br>DASHBOARD</h1>
+        <p class="subtitle">
+          Organize your day like a little space mission. Write your tasks, focus with Pomodoro,
+          save your favorite links, and make today more productive.
+        </p>
+
+
+        <div class="top-card quote-card">
+          <div class="quote-icon">
+            <i class="ri-double-quotes-l"></i>
+          </div>
+
+          <div>
+            <h3 style="margin-bottom: 8px;">Daily Quote</h3>
+            <p class="daily-quote" id="dailyQuote">
+              Small progress is still progress.
+            </p>
+          </div>
+        </div>
+
+        <div class="top-card">
+          <div class="time" id="time">00:00:00</div>
+          <div class="date" id="date">Monday, January 1, 2026</div>
+          <div class="greeting" id="greeting">Good Morning, Dreamer!</div>
+
+          <div class="name-row">
+            <input type="text" id="nameInput" placeholder="Enter your name..." />
+            <button onclick="saveName()">Save Name</button>
+          </div>
+        </div>
+
+
+        <div class="top-card">
+          <div class="progress-head">
+            <div class="progress-info">
+              <div class="stat-icon">
+                <i class="ri-bar-chart-box-line"></i>
+              </div>
+
+              <div>
+                <h3 style="margin-bottom: 4px;">Productivity Progress</h3>
+                <p id="progressText">0 / 0 Tasks Completed</p>
+              </div>
+            </div>
+
+            <div class="level-box">
+              <h3 id="levelText">Level 1 Dream Explorer</h3>
+              <small id="xpText">0 XP</small>
+            </div>
+          </div>
+
+          <div class="progress-track">
+            <div class="progress-fill" id="progressBar"></div>
+          </div>
+        </div>
+
+        <div class="panels">
+          <div class="panel" id="timer">
+            <h3><i class="ri-time-line"></i> Focus Timer</h3>
+
+            <div class="form-row">
+              <input type="number" id="customMinute" min="1" placeholder="Minute" />
+              <button onclick="setCustomTimer()">Set</button>
+            </div>
+
+            <div class="timer-display" id="timerDisplay">25:00</div>
+
+            <div class="timer-buttons">
+              <button onclick="startTimer()">Start</button>
+              <button class="secondary" onclick="stopTimer()">Stop</button>
+              <button class="danger" onclick="resetTimer()">Reset</button>
+            </div>
+          </div>
+
+          <div class="panel" id="tasks">
+            <h3><i class="ri-checkbox-circle-line"></i> Tasks</h3>
+
+            <div class="form-row">
+              <input type="text" id="taskInput" placeholder="Add a new task..." />
+              <button onclick="addTask()">Add</button>
+            </div>
+
+            <div class="form-row">
+              <select id="sortTask" onchange="sortTasks()">
+                <option value="newest">Newest</option>
+                <option value="az">A - Z</option>
+                <option value="done">Done First</option>
+                <option value="undone">Undone First</option>
+              </select>
+            </div>
+
+            <div class="task-list" id="taskList"></div>
+          </div>
+
+
+          <div class="panel full">
+            <h3><i class="ri-trophy-line"></i> Achievement Badges</h3>
+            <div class="badge-grid" id="badges"></div>
+          </div>
+
+          <div class="panel full" id="links">
+            <h3><i class="ri-links-line"></i> Quick Links</h3>
+
+            <div class="form-row">
+              <input type="text" id="linkName" placeholder="Link name..." />
+              <input type="url" id="linkUrl" placeholder="URL, example: https://google.com" />
+              <button onclick="addLink()">Add Link</button>
+            </div>
+
+            <div class="link-list" id="linkList"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <button class="mode-toggle music-toggle" onclick="toggleMusic()" title="Play or pause music">
+      <audio id="bgMusic" loop>
+        <source src="vividillustrate-lofi-beat-to-study-299573.mp3" type="audio/mpeg">
+      </audio>
+      <i id="musicIcon" class="ri-volume-mute-fill"></i>
+    </button>
+
+
+    <div class="toast" id="toastBox">Saved</div>
+
+    <button class="mode-toggle" onclick="toggleMode()" title="Change mode">
+      <i id="modeIcon" class="ri-moon-clear-fill"></i>
+    </button>
+  </main>
+  
+<script src="js/script.js"></script>
+</body>
+
+</html>
